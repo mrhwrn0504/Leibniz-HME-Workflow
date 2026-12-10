@@ -1,0 +1,26 @@
+
+# -------------------- Core Deep Learning --------------------
+torch>=2.0.0
+lightning>=2.0.0
+torchvision>=0.15.0
+torchmetrics>=1.0.0
+einops>=0.7.0
+
+# -------------------- Image Processing --------------------
+opencv-python>=4.5.0
+Pillow>=9.0.0
+
+# -------------------- Evaluation --------------------
+nltk>=3.8.0
+numpy>=1.24.0
+pandas>=1.4.0
+scikit-learn>=1.0.0
+
+# -------------------- Utilities --------------------
+PyYAML>=6.0
+tqdm>=4.60.0
+
+# -------------------- vLLMs (Qwen3-VL) --------------------
+# Required for running vLLMs/Qwen/Qwen3Embed.py and Qwen3prompt.py
+transformers>=4.45.0
+accelerate>=0.20.0
