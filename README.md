@@ -12,11 +12,16 @@
 [![AI Handoff](https://img.shields.io/badge/AI%20Agent-Ready%20(AGENTS.md)-8A2BE2)](./AGENTS.md)
 [![Manuscripts](https://img.shields.io/badge/LH%2035-55%20Volumes%20%7C%2026%2C120%20Formulas-F39C12)](#-highlights--verified-metrics)
 
-[English](#-overview) · [中文简介](#-项目简介) · [Architecture](#-architecture) · [Quickstart](#-quickstart) · [AI Handoff](./AGENTS.md)
+[English](#-overview) · [中文简介](#-项目简介) · [📚 55-Volume Edition](./edition/00_全55卷校勘总目录与疑点汇总.md) · [Architecture](#-architecture) · [Quickstart](#-quickstart) · [AI Handoff](./AGENTS.md)
 
 </div>
 
 ---
+
+## 📚 Published 55-Volume Scholarly Edition
+
+> **📖 [Browse the Complete 55-Volume Collated Edition (`edition/`)](./edition/00_全55卷校勘总目录与疑点汇总.md)**  
+> All **55** LH 35 manuscript volumes (**26,120** records) have been organized into a publication-ready Markdown edition, separating **core mathematical formulas & derivations** from **isolated characters & geometric point labels** (appendices), with non-destructive `[校勘建议]` notes, formal SymPy verification tags, and visual audit results.
 
 ## 🌟 Highlights & Verified Metrics
 
