@@ -25,6 +25,7 @@
 > **🔬 [Official Akademie-Ausgabe Style Spot-Check & Paleographic Study](./edition/02_官方体例抽查翻译与疑点研究.md)**  
 > **🔎 [Full 1,274-Page Visual Spot-Check Suspect Ledger (168 Findings)](./edition/04_全55卷逐页抽查疑点总账.md)**  
 > **🧹 [Phase 2 Resolution & Latin Artifact Audit Report (115 Visual Audits + 1,086 Latin Notes)](./edition/05_第二阶段疑点清零与拉丁文清洗报告.md)**  
+> **🏛️ [Phase 4 Official Akademie-Ausgabe Demonstration Edition (Vols. 8, 17, 31)](./edition/06_重点示范卷官方体例精校（第8_17_31卷）.md)**  
 > All **55** LH 35 manuscript volumes (**26,120** records) have been organized into a publication-ready Markdown edition, separating **13,966 core mathematical formulas & derivations** from **12,154 isolated characters & geometric point labels** (appendices), with non-destructive `[校勘建议]` notes, formal SymPy verification tags, and visual audit results.
 
 ## 🌟 Highlights & Verified Metrics
