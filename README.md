@@ -21,7 +21,8 @@
 ## 📚 Published 55-Volume Scholarly Edition
 
 > **📖 [Browse the Complete 55-Volume Collated Edition (`edition/`)](./edition/00_全55卷校勘总目录与疑点汇总.md)**  
-> All **55** LH 35 manuscript volumes (**26,120** records) have been organized into a publication-ready Markdown edition, separating **core mathematical formulas & derivations** from **isolated characters & geometric point labels** (appendices), with non-destructive `[校勘建议]` notes, formal SymPy verification tags, and visual audit results.
+> **🧮 [Core Mathematical Theorems & Formal Verification Compendium (27 Verified Identities + 732 Theorems)](./edition/01_核心数学定理与形式化验证汇编.md)**  
+> All **55** LH 35 manuscript volumes (**26,120** records) have been organized into a publication-ready Markdown edition, separating **13,966 core mathematical formulas & derivations** from **12,154 isolated characters & geometric point labels** (appendices), with non-destructive `[校勘建议]` notes, formal SymPy verification tags, and visual audit results.
 
 ## 🌟 Highlights & Verified Metrics
 
