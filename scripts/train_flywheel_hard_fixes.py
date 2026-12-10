@@ -110,8 +110,8 @@ def load_all_data():
 
 def build_epoch_pool(data, ep_seed):
     rng = random.Random(ep_seed)
-    hf_mult = 5 if len(data["hard_fixes"]) >= 120 else 8
-    yv_mult = 2 if len(data["yel_ver"]) >= 250 else 3
+    hf_mult = 2 if len(data["hard_fixes"]) >= 120 else 4
+    yv_mult = 1 if len(data["yel_ver"]) >= 250 else 2
     return (
         data["hard_fixes"] * hf_mult
         + data["yel_ver"] * yv_mult
@@ -125,9 +125,9 @@ def build_epoch_pool(data, ep_seed):
     )
 
 
-def train_b6_flywheel(data, device, epochs=2):
-    hf_mult = 5 if len(data["hard_fixes"]) >= 120 else 8
-    yv_mult = 2 if len(data["yel_ver"]) >= 250 else 3
+def train_b6_flywheel(data, device, epochs=1):
+    hf_mult = 2 if len(data["hard_fixes"]) >= 120 else 4
+    yv_mult = 1 if len(data["yel_ver"]) >= 250 else 2
     init_ckpt = B6_FW_OUT if os.path.exists(B6_FW_OUT) else B6_IN_CKPT
     print(f"\n=== FLYWHEEL BRAIN B v6 (init={os.path.basename(init_ckpt)}, HardFixes={len(data['hard_fixes'])}x{hf_mult}, Yel={len(data['yel_ver'])}x{yv_mult}) ===", flush=True)
     net = LeibnizLinearScanNetV6(vocab_size=len(vocab)).to(device)
@@ -146,7 +146,7 @@ def train_b6_flywheel(data, device, epochs=2):
         random.Random(202655 + ep).shuffle(pool)
         lengths = [len(t.strip().split()) for _, t, _ in pool]
         sampler = BucketBatchSampler(lengths, batch_size=4, shuffle=True, long_thresh=24, long_bs=2, short_thresh=12, short_bs=6)
-        loader = DataLoader(BrainBV6FullDataset(pool, paper_pool=data["paper_pool"], augment=True), batch_sampler=sampler, collate_fn=collate_brain_b, num_workers=0)
+        loader = DataLoader(BrainBV6FullDataset(pool, paper_pool=data["paper_pool"], augment=True), batch_sampler=sampler, collate_fn=collate_brain_b, num_workers=4, pin_memory=(device.type == "cuda"), persistent_workers=True)
 
         lr_now = 6.0e-5 * (0.35 + 0.65 * 0.5 * (1.0 + math.cos(math.pi * (ep - 1) / max(1, epochs - 1))))
         for pg in optimizer.param_groups:
@@ -255,14 +255,15 @@ def train_a13_flywheel(data, device, epochs=2):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", choices=["b6", "a13", "both"], default="both")
+    parser.add_argument("--epochs", type=int, default=1)
     args = parser.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     data = load_all_data()
     if args.target in ("b6", "both"):
-        train_b6_flywheel(data, device, epochs=2)
+        train_b6_flywheel(data, device, epochs=args.epochs)
         gc.collect(); torch.cuda.empty_cache()
     if args.target in ("a13", "both"):
-        train_a13_flywheel(data, device, epochs=2)
+        train_a13_flywheel(data, device, epochs=args.epochs)
 
 
 if __name__ == "__main__":
