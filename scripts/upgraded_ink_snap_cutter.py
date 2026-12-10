@@ -88,7 +88,7 @@ def merge_boxes_single_line(
 
 
 def ink_snap_refine_box(
-    gray: np.ndarray, box: List[int], pad_search_x: int = 18, pad_search_y: int = 14, final_pad: int = 6
+    gray: np.ndarray, box: List[int], pad_search_x: int = 24, pad_search_y: int = 18, final_pad: int = 18
 ) -> List[int]:
     """Keep safety padding and expand to catch connected stroke tails (integrals, subscripts)."""
     H, W = gray.shape[:2]
@@ -412,7 +412,7 @@ def run_zero_miss_cutter(
         merged = merge_boxes_single_line(filt, adaptive_gap, adaptive_combined_w)
         out = []
         for b in merged:
-            ref = ink_snap_refine_box(gray, b, pad_search_x=16, pad_search_y=12, final_pad=6)
+            ref = ink_snap_refine_box(gray, b, pad_search_x=24, pad_search_y=18, final_pad=18)
             rx1, ry1, rx2, ry2 = ref
             rw, rh = rx2 - rx1, ry2 - ry1
             is_vertical_col = (rh > rw * 1.4 and rw <= 280 and rh <= 950)

@@ -10,9 +10,19 @@ This file is designed so any AI coding/research assistant can immediately unders
 | Task | Command | Notes |
 | :--- | :--- | :--- |
 | Full pipeline (cut + prefilter + extract + cleanup) | `python scripts/lh35_streamlined_pipeline.py --vols <VOL_IDS> --cut-first --cleanup-crops` | Recommended single entry point |
+| Turbo scan remaining unscanned crops | `python scripts/scan_remaining_turbo.py` | Multi-core CPU prefilter + chunk-resumable GPU scan |
 | Scan existing crops | `python scripts/scan_lh35_volume_production.py --vols <VOL_IDS> --skip-done` | Writes per-volume JSON, LaTeX, and Yellow contact sheets |
 | Train/re-calibrate CPU pre-filter | `python scripts/train_prose_noise_prefilter.py` | CPU-only; safe to run alongside GPU jobs |
-| Fine-tune main recognition model | `python scripts/train_flywheel_hard_fixes.py --target b6` | Uses curriculum + hard-fix samples |
+| Fine-tune main recognition model | `python scripts/train_flywheel_hard_fixes.py --target b6 --epochs 1` | Multi-worker DataLoader (4 workers) + balanced sampling |
+
+## 3. Accumulated Engineering & Paleographic Lessons
+- **Cutter Border Padding**: `scripts/upgraded_ink_snap_cutter.py` enforces `final_pad=18` pixels so ink strokes and subscripts are not clipped at crop edges, making page restoration and continuation matching reliable.
+- **CPU Pre-Filter First**: Always run `prose_noise_prefilter.pkl` (99.04% formula recall, 50.21% noise rejection) across all CPU cores before GPU inference.
+- **Paleographic Distinctions**:
+  - `6` vs `b`: convex curved top arch + round bowl = `6`; tall straight stem + narrow bottom loop = `b`.
+  - Long `s` (`ſ`) vs `f`: uncrossed descending stem = `s`; horizontal crossbar across middle = `f`.
+  - Latin artifacts: `\etc` is not valid math (usually Latin `et` or `etc.`); spaced tokens like `a d`, `u t`, `e t`, `s i t`, `e s s e` are Latin prose connectors.
+- **Edition Separation**: Separate isolated single characters / geometric point labels into volume appendices so main text contains only core formulas and derivations.
 
 ## 3. Environment & Path Adaptation
 - The pruned scripts currently reference default Windows paths (e.g., `D:\Leibniz_Math_Research`, `E:\Leibniz_LH35_Crops`).
