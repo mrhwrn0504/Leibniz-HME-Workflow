@@ -21,7 +21,7 @@
 ## 📚 Published 55-Volume Scholarly Edition
 
 > **📖 [Browse the Complete 55-Volume Collated Edition (`edition/`)](./edition/00_全55卷校勘总目录与疑点汇总.md)**  
-> **🧮 [Core Mathematical Theorems & Formal Verification Compendium (27 Verified Identities + 732 Theorems)](./edition/01_核心数学定理与形式化验证汇编.md)**  
+> **🧮 [Core Mathematical Theorems & Formal Verification Compendium (33 Verified Identities + 43 Derivation Links + 732 Theorems)](./edition/01_核心数学定理与形式化验证汇编.md)**  
 > **🔬 [Official Akademie-Ausgabe Style Spot-Check & Paleographic Study](./edition/02_官方体例抽查翻译与疑点研究.md)**  
 > **🔎 [Full 1,274-Page Visual Spot-Check Suspect Ledger (168 Findings)](./edition/04_全55卷逐页抽查疑点总账.md)**  
 > **🧹 [Phase 2 Resolution & Latin Artifact Audit Report (115 Visual Audits + 1,086 Latin Notes)](./edition/05_第二阶段疑点清零与拉丁文清洗报告.md)**  
