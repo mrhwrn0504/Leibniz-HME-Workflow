@@ -27,10 +27,37 @@ def is_isolated_or_geometric(lx: str) -> bool:
     return False
 
 
+def is_latin_heading_or_prose(lx: str) -> bool:
+    s = normalize_spacing(lx)
+    collapsed = s.replace(" ", "")
+    # Common Latin manuscript headings / prose abbreviations misread by math OCR
+    if re.search(r"(Prop|Drop|Lib|Coroll|Schol|Def|Fig|Cap|Art|Pag|Num)\.", collapsed, re.IGNORECASE):
+        return True
+    if re.search(r"\b(a d|u t|e t|s i t|e s s e|v e l|s e u|n o n|e s t|s u n t|p e r|p r o)\b", s) and not any(
+        op in s for op in ("=", r"\frac", r"\int", r"\sqrt", "^")
+    ):
+        return True
+    return False
+
+
+def should_admit_yellow(lx: str) -> bool:
+    """Strict root-cause admission gate for YELLOW (disagreed) crops."""
+    s = normalize_spacing(lx)
+    if not s or is_isolated_or_geometric(s) or is_latin_heading_or_prose(s):
+        return False
+    if s.count("{") != s.count("}") or re.search(r"(\\frac|\\sqrt)\s*$", s):
+        return False
+    # Must contain genuine mathematical structure (equation, fraction, integral, root, or power)
+    return any(tok in s for tok in ("=", r"\frac", r"\int", r"\sqrt", "^"))
+
+
 def apply_guardrails(lx: str) -> dict:
     raw = lx.strip()
     suggested = normalize_spacing(raw)
     flags = []
+
+    if is_latin_heading_or_prose(raw):
+        flags.append("latin_heading_or_prose")
 
     if r"\etc" in suggested:
         suggested = re.sub(r"\\etc\b", r"\\text{ et }", suggested)
