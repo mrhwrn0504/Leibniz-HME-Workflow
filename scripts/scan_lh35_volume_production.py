@@ -93,24 +93,37 @@ def build_yellow_contact_sheets(yellow_items, out_dir, per_sheet=18):
     return sheet_paths
 
 
-def scan_single_volume(vol: str, brain_a1, brain_a2, brain_b, device, fsm, prefilter=None):
+def scan_single_volume(vol: str, brain_a1, brain_a2, brain_b, device, fsm, prefilter=None, skip_done=False):
     t0 = time.time()
     out_dir = os.path.join(OUT_ROOT, f"production_scan_{vol}")
     os.makedirs(out_dir, exist_ok=True)
+    out_json = os.path.join(out_dir, f"vol_{vol}_scan_results.json")
+
+    already_done = set()
+    if skip_done and os.path.exists(out_json):
+        try:
+            prev = json.load(open(out_json, encoding="utf-8"))
+            for k in ("green_items", "yellow_items", "skipped", "prefiltered_prose", "held_out_oversized"):
+                for r in prev.get(k, []):
+                    if "file" in r:
+                        already_done.add(r["file"])
+        except Exception:
+            pass
 
     vol_files = []
     for e in os.scandir(CROPS_DIR):
         if e.is_file() and e.name.startswith(f"{vol}_") and "_p" in e.name and e.name.lower().endswith((".jpg", ".png")):
-            vol_files.append(e.path)
+            if e.name not in already_done:
+                vol_files.append(e.path)
     vol_files.sort(key=lambda p: natural_sort_key(os.path.basename(p)))
-    print(f"=== PRODUCTION SCAN VOL {vol} | Total *_p* crops={len(vol_files)} ===", flush=True)
+    print(f"=== PRODUCTION SCAN VOL {vol} | New *_p* crops={len(vol_files)} (skipped_existing={len(already_done)}) ===", flush=True)
     if not vol_files:
-        print("No crops found!", flush=True)
+        print("No new crops to scan!", flush=True)
         return None
 
     valid_items, skipped, oversized, prefiltered_prose = [], [], [], []
     pf_model = prefilter["model"] if prefilter is not None else None
-    pf_th = float(prefilter["threshold"]) if prefilter is not None else 0.0
+    pf_th = max(float(prefilter["threshold"]), 0.30) if prefilter is not None else 0.0
     for fp in vol_files:
         g = cv2.imread(fp, cv2.IMREAD_GRAYSCALE)
         if g is None or g.shape[0] < 14 or g.shape[1] < 14 or float(g.std()) < 10.0:
@@ -208,19 +221,6 @@ def main():
     args = parser.parse_args()
 
     target_vols = [v.strip().zfill(8) for v in args.vols.split(",") if v.strip()] if args.vols.strip() else [args.vol.strip().zfill(8)]
-    if args.skip_done:
-        todo = []
-        for v in target_vols:
-            done_flag = os.path.join(OUT_ROOT, f"production_scan_{v}", f"vol_{v}_scan_results.json")
-            if os.path.exists(done_flag):
-                print(f"  [SKIP] Vol {v} already scanned -> {done_flag}", flush=True)
-            else:
-                todo.append(v)
-        target_vols = todo
-
-    if not target_vols:
-        print("All requested volumes already scanned!", flush=True)
-        return
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     fsm = MathGrammarFSM()
@@ -243,7 +243,7 @@ def main():
         print(f"=== LOADED CPU PRE-FILTER (th={prefilter['threshold']:.3f}, FormulaRecall={prefilter['formula_recall']*100:.2f}%) ===", flush=True)
 
     for vol in target_vols:
-        scan_single_volume(vol, brain_a1, brain_a2, brain_b, device, fsm, prefilter=prefilter)
+        scan_single_volume(vol, brain_a1, brain_a2, brain_b, device, fsm, prefilter=prefilter, skip_done=args.skip_done)
         gc.collect()
         if device.type == "cuda":
             torch.cuda.empty_cache()
